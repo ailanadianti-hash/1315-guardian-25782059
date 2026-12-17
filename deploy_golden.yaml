@@ -5,6 +5,7 @@
   vars_files:
     - desired_state.yaml
 
+
   tasks:
     - name: GS-01 Ensure hostname matches policy
       cisco.ios.ios_hostname:
@@ -12,11 +13,13 @@
           hostname: "{{ inventory_hostname }}-{{ npm_xyz }}"
       notify: Save Running Config
 
+
     - name: GS-02 Ensure syslog server configured
       cisco.ios.ios_config:
         lines:
           - "logging host {{ syslog_server }}"
       notify: Save Running Config
+
 
     - name: GS-03 Ensure loopback IP and description
       cisco.ios.ios_l3_interfaces:
@@ -27,6 +30,7 @@
         state: merged
       notify: Save Running Config
 
+
     - name: GS-03 Ensure loopback interface enabled and described
       cisco.ios.ios_interfaces:
         config:
@@ -36,17 +40,20 @@
         state: merged
       notify: Save Running Config
 
+
   handlers:
     - name: Save Running Config
       cisco.ios.ios_command:
         commands:
           - write memory
 
+
 - name: Golden State - Switches
   hosts: switches
   gather_facts: false
   vars_files:
     - desired_state.yaml
+
 
   tasks:
     - name: GS-01 Ensure hostname matches policy
@@ -55,11 +62,13 @@
           hostname: "{{ inventory_hostname }}-{{ npm_xyz }}"
       notify: Save Running Config
 
+
     - name: GS-02 Ensure syslog server configured
       cisco.ios.ios_config:
         lines:
           - "logging host {{ syslog_server }}"
       notify: Save Running Config
+
 
     - name: GS-04 Ensure critical VLAN exists
       cisco.ios.ios_vlans:
@@ -69,6 +78,7 @@
             state: active
         state: merged
       notify: Save Running Config
+
 
   handlers:
     - name: Save Running Config
